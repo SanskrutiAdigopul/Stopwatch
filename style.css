@@ -1,0 +1,461 @@
+/* =============================================
+   ChronoLapse — Stopwatch Stylesheet
+   ============================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #09090f;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f1f5;
+  --text-secondary: #8b8b9a;
+  --text-muted: #5a5a6e;
+  --accent-purple: #a78bfa;
+  --accent-blue: #60a5fa;
+  --accent-green: #34d399;
+  --accent-red: #f87171;
+  --accent-yellow: #fbbf24;
+  --ring-bg: rgba(255, 255, 255, 0.05);
+  --ring-size: 240px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---- Background Orbs ---- */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.18;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  top: -150px;
+  left: -100px;
+  animation-duration: 14s;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #2563eb, transparent 70%);
+  bottom: -100px;
+  right: -80px;
+  animation-duration: 10s;
+  animation-delay: 2s;
+}
+
+.orb-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #0891b2, transparent 70%);
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-duration: 16s;
+  animation-delay: 4s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 40px) scale(1.1); }
+}
+
+/* ---- Layout ---- */
+.app-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 60px;
+}
+
+/* ---- Header ---- */
+.app-header {
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Stopwatch Card ---- */
+.stopwatch-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: 44px 40px 40px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 8px 40px rgba(0,0,0,0.4),
+    0 1px 0 rgba(255,255,255,0.06) inset;
+  transition: box-shadow var(--transition);
+}
+
+.stopwatch-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(167,139,250,0.1),
+    0 8px 60px rgba(0,0,0,0.5),
+    0 1px 0 rgba(255,255,255,0.08) inset;
+}
+
+/* ---- Ring ---- */
+.ring-wrapper {
+  position: relative;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--ring-bg);
+  stroke-width: 6;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 678.58; /* 2 * PI * 108 */
+  stroke-dashoffset: 678.58;
+  transition: stroke-dashoffset 0.1s linear;
+  filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
+}
+
+.time-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.main-time.running {
+  color: #ffffff;
+}
+
+.status-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.status-label.running { color: var(--accent-green); }
+.status-label.paused  { color: var(--accent-yellow); }
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 50px;
+  transition: all var(--transition);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Primary (Start/Pause) */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+  color: #fff;
+  padding: 16px 32px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow:
+    0 4px 20px rgba(124,58,237,0.4),
+    0 1px 0 rgba(255,255,255,0.15) inset;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.15);
+  box-shadow:
+    0 6px 28px rgba(124,58,237,0.55),
+    0 1px 0 rgba(255,255,255,0.2) inset;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.95) translateY(0);
+  filter: brightness(0.95);
+}
+
+/* Secondary (Lap / Reset) */
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-secondary);
+  padding: 13px 20px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- Laps Section ---- */
+.laps-section {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 8px;
+}
+
+.laps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.laps-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.laps-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.stat-dot.best   { background: var(--accent-green); }
+.stat-dot.worst  { background: var(--accent-red); }
+.stat-dot.avg    { background: var(--accent-blue); }
+
+.stat-label { color: var(--text-muted); }
+.stat-value { color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
+
+/* ---- Lap List ---- */
+.laps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.laps-list::-webkit-scrollbar {
+  width: 4px;
+}
+.laps-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.laps-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+.lap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.875rem;
+  backdrop-filter: blur(10px);
+  animation: lapSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background var(--transition);
+}
+
+.lap-item:hover {
+  background: var(--surface-hover);
+}
+
+.lap-item.best  { border-color: rgba(52, 211, 153, 0.25); }
+.lap-item.worst { border-color: rgba(248, 113, 113, 0.25); }
+
+@keyframes lapSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lap-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lap-number {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  min-width: 28px;
+}
+
+.lap-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.lap-badge.best  { background: rgba(52,211,153,0.15); color: var(--accent-green); }
+.lap-badge.worst { background: rgba(248,113,113,0.15); color: var(--accent-red); }
+
+.lap-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lap-split {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.lap-total {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .stopwatch-card {
+    padding: 36px 24px 32px;
+    border-radius: 24px;
+  }
+
+  :root {
+    --ring-size: 210px;
+  }
+
+  .main-time {
+    font-size: 2.5rem;
+  }
+
+  .btn-primary {
+    padding: 14px 26px;
+  }
+}

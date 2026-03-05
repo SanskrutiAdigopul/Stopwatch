@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopwatch — Precision Timer</title>
+  <meta name="description" content="A sleek, modern stopwatch web application with lap tracking, built using HTML, CSS, and JavaScript." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="15" r="11" stroke="url(#grad)" stroke-width="2"/>
+          <path d="M14 9v6l4 2" stroke="url(#grad)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 2h6" stroke="url(#grad)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 2v2" stroke="url(#grad)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="grad" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>ChronoLapse</span>
+      </div>
+    </header>
+
+    <section class="stopwatch-card">
+      <!-- Circular Progress Ring -->
+      <div class="ring-wrapper">
+        <svg class="progress-ring" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a78bfa" />
+              <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="120" cy="120" r="108" />
+          <circle id="progressCircle" class="ring-fill" cx="120" cy="120" r="108" />
+        </svg>
+        <div class="time-display">
+          <div id="mainTime" class="main-time">00:00.00</div>
+          <div id="statusLabel" class="status-label">Ready</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="lapBtn" class="btn btn-secondary" disabled title="Record Lap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Lap</span>
+        </button>
+
+        <button id="startStopBtn" class="btn btn-primary" title="Start">
+          <svg id="startIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5,3 19,12 5,21"/>
+          </svg>
+          <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <span id="startStopLabel">Start</span>
+        </button>
+
+        <button id="resetBtn" class="btn btn-secondary" title="Reset">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 .49-3.4"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Lap Times -->
+    <section class="laps-section" id="lapsSection">
+      <div class="laps-header" id="lapsHeader" style="display:none;">
+        <h2 class="laps-title">Lap Times</h2>
+        <div class="laps-stats" id="lapsStats"></div>
+      </div>
+      <ul class="laps-list" id="lapsList"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
